@@ -61,4 +61,40 @@ test("Tc1", async ({page})=>{
     validateSuccessPage(loginInputDao, successOutputDao);
     //expect(expectedData).toEqual(actualEmailId);
 
+test("Add item to cart validation", async ({page})=>{
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    const loginPOM = new LoginPom(page);
+    await loginPOM.goto();
+    const filePath = path.join(process.cwd(), "/tests/testData/e2e.json");
+    const testData = readJSonDataForTestCase(filePath, "TC1");
+    const loginData: LoginDataLayer = testData["login"];
+    const loginInputDao = new LoginInputDao(loginData);
+    const productData: ProductDataLayer = testData["product"];
+    const productInputDao = new ProductInputDao(productData);
+    const homePOM = await loginPOM.submitCredentials(loginInputDao);
+    const productPOM = await homePOM.clickProductLink();
+    const cartPOM = await productPOM.fillProductDetails(productInputDao);
+    const products = await cartPOM.getProducts();
+    expect(products.length).toBeGreaterThan(0);
+});
+
 })
+
+test("Add item to cart validation", async ({page})=>{
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    const loginPOM = new LoginPom(page);
+    await loginPOM.goto();
+    const filePath = path.join(process.cwd(), "/tests/testData/e2e.json");
+    const testData = readJSonDataForTestCase(filePath, "TC1");
+    const loginData: LoginDataLayer = testData["login"];
+    const loginInputDao = new LoginInputDao(loginData);
+    const productData: ProductDataLayer = testData["product"];
+    const productInputDao = new ProductInputDao(productData);
+    const homePOM = await loginPOM.submitCredentials(loginInputDao);
+    const productPOM = await homePOM.clickProductLink();
+    const cartPOM = await productPOM.fillProductDetails(productInputDao);
+    const products = await cartPOM.getProducts();
+    expect(products.length).toBeGreaterThan(0);
+});
+
+
