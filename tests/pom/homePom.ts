@@ -8,7 +8,7 @@ export default class HomePOM {
 
     constructor(page: Page){
         this.page = page;
-        this.productLink = this.page.locator("//div[contains(@class,'product-name')]/a[contains(@href,'nike-react-infinity-run')]");
+        this.productLink = this.page.locator("//div[contains(@class,'product-name-akhil')]/a[contains(@href,'nike-react-infinity-run')]");
     }
     
     public async clickProductLink(): Promise<ProductPOM> {
