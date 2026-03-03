@@ -1,0 +1,57 @@
+Running global setup
+
+Running 1 test using 1 worker
+
+[1A[2K[1/1] [chromeTest] › tests\specs\login.spec.ts:6:5 › Login flow with valid credentials navigates to home page
+[1A[2K  1) [chromeTest] › tests\specs\login.spec.ts:6:5 › Login flow with valid credentials navigates to home page 
+
+    [31mTest timeout of 40000ms exceeded.[39m
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open 'E:\Akhil\PodTest\Clients\Self\Bootcamp\FullStackSDET\Playwright\FSPlaywright\test-results\.playwright-artifacts-0\traces\41d3fd2474a19feb00a1-57682e8783cf93658f75.trace'
+
+    Error: locator.click: Test ended.
+    Call log:
+    [2m  - waiting for locator('button[type=\'submit\']')[22m
+
+
+       at ..\pom\loginPom.ts:36
+
+      34 |
+      35 |     public async clickSubmit(): Promise<HomePOM>{
+    > 36 |         await this.submitBtn.click();
+         |                              ^
+      37 |         return new HomePOM(this.page);
+      38 |     }
+      39 |
+        at LoginPom.clickSubmit (E:\Akhil\PodTest\Clients\Self\Bootcamp\FullStackSDET\Playwright\FSPlaywright\tests\pom\loginPom.ts:36:30)
+        at LoginPom.submitCredentials (E:\Akhil\PodTest\Clients\Self\Bootcamp\FullStackSDET\Playwright\FSPlaywright\tests\pom\loginPom.ts:43:27)
+        at E:\Akhil\PodTest\Clients\Self\Bootcamp\FullStackSDET\Playwright\FSPlaywright\tests\specs\login.spec.ts:22:3
+
+    Error: ENOENT: no such file or directory, open 'E:\Akhil\PodTest\Clients\Self\Bootcamp\FullStackSDET\Playwright\FSPlaywright\test-results\.playwright-artifacts-0\f19945d29758551d6c6117521e260138.zip'
+
+    [31mTest timeout of 40000ms exceeded.[39m
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\login-Login-flow-with-vali-45825-ials-navigates-to-home-page-chromeTest\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Running globalTearDown
+[1A[2K  1 failed
+    [chromeTest] › tests\specs\login.spec.ts:6:5 › Login flow with valid credentials navigates to home page 
+
+[36m  Serving HTML report at http://localhost:51647. Press Ctrl+C to quit.[39m
+─────────────────────────────────────
+    test-results\login-Login-flow-with-vali-45825-ials-navigates-to-home-page-chromeTest\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\login-Login-flow-with-vali-45825-ials-navigates-to-home-page-chromeTest\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Running globalTearDown
+[1A[2K  1 failed
+    [chromeTest] › tests\specs\login.spec.ts:6:5 › Login flow with valid credentials navigates to home page 
+
+[36m  Serving HTML report at http://localhost:9323. Press Ctrl+C to quit.[39m

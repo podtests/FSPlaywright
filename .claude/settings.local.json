@@ -6,7 +6,21 @@
       "Bash(claude mcp:*)",
       "mcp__playwright__browser_navigate",
       "mcp__playwright__browser_evaluate",
-      "Bash(npx playwright:*)"
+      "Bash(npx playwright:*)",
+      "WebFetch(domain:demo.evershop.io)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__playwright__browser_navigate",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"Playwright MCP insatlled by Akhil is now running\""
+          }
+        ]
+      }
     ]
   }
 }

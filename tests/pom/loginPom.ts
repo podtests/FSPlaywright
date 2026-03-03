@@ -14,7 +14,8 @@ export default class LoginPom {
         this.page = page;
         this.userNameTB = this.page.locator("input[name='email']");
         this.passwordTB = this.page.locator("input[name='password']");
-        this.submitBtn= this.page.locator("button[type='submit']");
+        this.submitBtn = this.page.getByRole('button', { name: 'Sign In' });
+        
     }
 
     //methods
@@ -41,6 +42,7 @@ export default class LoginPom {
         await this.fillUserName(loginInputDao.getUserName());
         await this.fillPassword(loginInputDao.getPassword());
         return await this.clickSubmit();
+         
     }
 
 }
